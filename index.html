@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminal Elephant</title>
+
+<style>
+
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+    font-family:monospace;
+    color:#00ff66;
+}
+
+/* TERMINAL */
+
+#terminal{
+    position:absolute;
+    left:20px;
+    top:20px;
+
+    width:55%;
+    height:100%;
+
+    overflow:hidden;
+
+    font-size:22px;
+    line-height:28px;
+
+    white-space:pre-line;
+
+    text-shadow:
+    0 0 5px #00ff66,
+    0 0 15px #00ff66;
+}
+
+/* SŁOŃ */
+
+#human{
+    position:absolute;
+
+    right:4%;
+    bottom:5%;
+
+    font-size:8px;
+
+    color:#00ff66;
+
+    line-height:8px;
+
+    white-space:pre;
+
+    text-shadow:
+    0 0 10px #00ff66,
+    0 0 20px #00ff66,
+    0 0 40px #00ff66;
+
+    transform:scale(3.6);
+}
+
+/* NAPIS */
+
+.warning{
+    position:absolute;
+
+    top:40px;
+    right:50px;
+
+    color:red;
+
+    font-size:55px;
+    font-weight:bold;
+
+    text-shadow:
+    0 0 25px red,
+    0 0 50px red;
+
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+
+    0%{opacity:1;}
+    50%{opacity:0.3;}
+    100%{opacity:1;}
+}
+
+/* GLITCH */
+
+.glitch{
+    animation:shake 0.12s infinite;
+}
+
+@keyframes shake{
+
+    0%{transform:translate(0px);}
+    25%{transform:translate(1px,-1px);}
+    50%{transform:translate(-1px,1px);}
+    75%{transform:translate(1px,1px);}
+    100%{transform:translate(0px);}
+}
+
+</style>
+</head>
+
+<body class="glitch">
+
+<div class="warning">
+You ∆®€ #∆Cked
+</div>
+
+<div id="terminal"></div>
+
+<div id="human"></div>
+
+<script>
+
+/* ===================================
+   TERMINAL
+=================================== */
+
+const terminal =
+document.getElementById("terminal");
+
+const fakeLogs = [
+
+"ACCESSING DEVICE STORAGE...",
+"READING APPLICATION FILES...",
+"OPENING ENCRYPTED DATA...",
+"SYNCING LOCAL DATABASE...",
+"ANALYZING DEVICE MEMORY...",
+"EXPORTING ARCHIVE...",
+"EXTRACTING SAVED TOKENS...",
+"CONNECTING SECURE CHANNEL...",
+"READING CACHE...",
+"VERIFYING SESSION...",
+"DOWNLOADING BACKUP...",
+"SCANNING FILE SYSTEM...",
+"COLLECTING DEVICE INFO...",
+"READING LOCAL STORAGE...",
+"SYNCING SECURE MODULE...",
+"READING TEMPORARY FILES...",
+"OPENING SESSION TOKENS...",
+"ANALYZING MEMORY BLOCKS...",
+"DOWNLOADING ARCHIVE...",
+"READING DEVICE CACHE..."
+];
+
+function randomNumber(){
+
+    return Math.floor(
+    Math.random()*999999999);
+}
+
+function addLine(){
+
+    const text =
+`[${randomNumber()}]
+${fakeLogs[Math.floor(Math.random()*fakeLogs.length)]}
+
+`;
+
+    terminal.innerHTML += text;
+
+    if(terminal.innerHTML.length > 50000){
+
+        terminal.innerHTML = "";
+    }
+
+    terminal.scrollTop =
+    terminal.scrollHeight;
+}
+
+setInterval(addLine,55);
+
+/* ===================================
+   SŁOŃ ASCII
+=================================== */
+
+const frames = [
+
+String.raw`
+                  jjjjjjjjjjjjjjj
+             jjjjjjjjjjjjjjjjjjjjjjj
+          jjjjjjjjjjjjjjjjjjjjjjjjjjj
+        jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+      jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+     jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+    jjjjjjjjjj##############jjjjjjjjjjjj
+   jjjjjjjjj##################jjjjjjjjjj
+  jjjjjjjjj#######    #######jjjjjjjjjjj
+  jjjjjjjjj######  ##  ######jjjjjjjjjjj
+  jjjjjjjjj######      ######jjjjjjjjjjj
+   jjjjjjjjj##################jjjjjjjjjj
+     jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+        jjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+             jjjjjjjjjjjjjjjjjjjjj
+
+      jjjjjjjjjj                  jjjjjjjjjj
+   jjjjjjjjjjjjjjj            jjjjjjjjjjjjjjj
+ jjjjjjjjjjjjjjjjjjj        jjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjj      jjjjjjjjjjjjjjjjjjjj
+
+                  #######
+               #############
+             #######  #######
+            ######      ######
+             #####      #####
+               ############
+                    ####
+                    ####
+                    ####
+                    ####
+                  ########
+                ############
+
+             ######      ######
+            ########    ########
+           ##########  ##########
+`,
+
+String.raw`
+                  jjjjjjjjjjjjjjj
+             jjjjjjjjjjjjjjjjjjjjjjj
+          jjjjjjjjjjjjjjjjjjjjjjjjjjj
+        jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+      jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+     jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+    jjjjjjjjjj##############jjjjjjjjjjjj
+   jjjjjjjjj##################jjjjjjjjjj
+  jjjjjjjjj#######    #######jjjjjjjjjjj
+  jjjjjjjjj######  ##  ######jjjjjjjjjjj
+  jjjjjjjjj######      ######jjjjjjjjjjj
+   jjjjjjjjj##################jjjjjjjjjj
+     jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+        jjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+             jjjjjjjjjjjjjjjjjjjjj
+
+         jjjjjjjjj                  jjjjjjjjj
+      jjjjjjjjjjjjjj            jjjjjjjjjjjjjj
+    jjjjjjjjjjjjjjjjj        jjjjjjjjjjjjjjjjj
+  jjjjjjjjjjjjjjjjjjjj      jjjjjjjjjjjjjjjjjjj
+
+                       #######
+                    #############
+                  #######  #######
+                 ######      ######
+                  #####      #####
+                    ############
+                         ####
+                          ####
+                           ####
+                            ####
+                        ########
+                      ############
+
+             ######      ######
+            ########    ########
+           ##########  ##########
+`,
+
+String.raw`
+                  jjjjjjjjjjjjjjj
+             jjjjjjjjjjjjjjjjjjjjjjj
+          jjjjjjjjjjjjjjjjjjjjjjjjjjj
+        jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+      jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+     jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+    jjjjjjjjjj##############jjjjjjjjjjjj
+   jjjjjjjjj##################jjjjjjjjjj
+  jjjjjjjjj#######    #######jjjjjjjjjjj
+  jjjjjjjjj######  ##  ######jjjjjjjjjjj
+  jjjjjjjjj######      ######jjjjjjjjjjj
+   jjjjjjjjj##################jjjjjjjjjj
+     jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+        jjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+             jjjjjjjjjjjjjjjjjjjjj
+
+   jjjjjjjjjjj                  jjjjjjjjjjj
+ jjjjjjjjjjjjjjj            jjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjj        jjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjj      jjjjjjjjjjjjjjjjjjjj
+
+                #######
+             #############
+           #######  #######
+          ######      ######
+           #####      #####
+             ############
+                  ####
+                 ####
+                ####
+               ####
+             ########
+           ############
+
+             ######      ######
+            ########    ########
+           ##########  ##########
+`
+];
+
+let frame = 0;
+
+function animate(){
+
+document.getElementById("human")
+.textContent = frames[frame];
+
+frame++;
+
+if(frame >= frames.length){
+
+frame = 0;
+}
+}
+
+setInterval(animate,320);
+
+animate();
+
+</script>
+
+</body>
+</html>
